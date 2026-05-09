@@ -22,12 +22,12 @@ jobs:
 
     - name: Install frontend dependencies
       run: |
-        cd full code/frontend
+        cd "full code/frontend"
         npm install
 
     - name: Build frontend
       run: |
-        cd full code/frontend
+        cd "full code/frontend"
         npm run build
 
     - name: Set up Python
@@ -37,7 +37,7 @@ jobs:
 
     - name: Install backend dependencies
       run: |
-        cd full code/backend
+        cd "full code/backend"
         pip install -r requirements.txt
 
     - name: Run backend tests (if any)
