@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [ master ]
+  pull_request:
+    branches: [ master ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Set up Node.js
+      uses: actions/setup-node@v3
+      with:
+        node-version: '18'
+        cache: 'npm'
+        cache-dependency-path: full code/frontend/package-lock.json
+
+    - name: Install frontend dependencies
+      run: |
+        cd full code/frontend
+        npm ci
+
+    - name: Build frontend
+      run: |
+        cd full code/frontend
+        npm run build
+
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.9'
+
+    - name: Install backend dependencies
+      run: |
+        cd full code/backend
+        pip install -r requirements.txt
+
+    - name: Run backend tests (if any)
+      run: |
+        cd full code/backend
+        # Add test commands here if you have tests
+        echo "No tests defined"
